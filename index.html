@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYEN</title>
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(hsl(321, 86%, 20%), #3f0303);
+}
+
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    gap: 15px;
+    padding: 15px;
+}
+
+
+header {
+    grid-area: header;
+    background: linear-gradient(hsl(322, 80%, 20%), #dd7cd2);
+    color: rgb(70, 12, 41);
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+
+.aside {
+    grid-area: sidebar;
+    background: linear-gradient(hsl(330, 57%, 27%), #751035);
+    padding: 15px;
+    border-radius: 10px;
+    position: sticky;
+    top: 10px;
+    height: fit-content;
+}
+
+.aside h2 {
+    color: #7b3c50;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.aside ul {
+    list-style: none;
+    padding: 0;
+}
+
+.aside li {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: rgba(205, 131, 177, 0.6);
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.aside li:hover {
+    background: linear-gradient(hsl(322, 96%, 9%), #a25087);
+    color: rgb(47, 5, 13);
+}
+
+
+main {
+    grid-area: main;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.box {
+    background: #bd5785;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(188, 102, 158, 0.3);
+}
+
+.box img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.box h1 {
+    font-size: 18px;
+}
+
+.box p {
+    font-size: 14px;
+}
+
+.facts {
+    background: rgba(179, 41, 145, 0.4);
+    color: rgb(164, 91, 135);
+    padding: 15px;
+    border-radius: 10px;
+    grid-column: span 3;
+}
+
+.facts h2 {
+    margin-top: 0;
+}
+
+
+footer {
+    grid-area: footer;
+    background: linear-gradient(hsl(322, 28%, 50%), #2a1520);
+    color: rgb(193, 99, 146);
+    text-align: center;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+
+@media (max-width: 600px) {
+
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .aside {
+        position: relative;
+    }
+
+    .facts {
+        grid-column: span 1;
+    }
+}
+
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .facts {
+        grid-column: span 2;
+    }
+}
+
+
+@media (min-width: 1025px) {
+
+    main {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid-container">
+
+<header>
+    <h1>WHAT'S MY MAKE-UP</h1>
+</header>
+
+<div class="aside">
+    <h2>PRODUCT LIST</h2>
+    <ul>
+        <li>FOUNDATION</li>
+        <li>MASCARA</li>
+        <li>BLUSH</li>
+        <li>LIPSTICK</li>
+  </ul>
+</div>
+
+<main>
+    <div class="box">
+        <img src="c:\Users\Acer\Downloads\foundation.jfif">
+        <h1>FOUNDATION</h1>
+        <p>Makeup product applied the face to create an even skin tone and smooth base.</p>
+    </div>
+
+    <div class="box">
+        <img src="c:\Users\Acer\Downloads\mascara.jfif">
+        <h1>MASCARA</h1>
+        <p>Makeup product used to enhance eyelashes.</p>
+    </div>
+
+    <div class="box">
+        <img src="c:\Users\Acer\Downloads\blush.jfif">
+        <h1>BLUSH</h1>
+        <p>Makeup product applied to the cheeks to add a natural flush of color and make the face look fresh and healthy.</p>
+    </div>
+
+    <div class="box">
+        <img src="c:\Users\Acer\Downloads\lipstick.jfif">
+        <h1>LIPSTICK</h1>
+        <p>Makeup product used to add color, moisture, and definition to the lips</p>
+    </div>
+
+    
+    
+    <div class="facts">
+        <h2>What is your daily makeup product?</h2>
+        <p>
+            These are basic or important makeup items that people usually need or use for everyday makeup.
+        </p>
+    </div>
+</main>
+
+<footer>
+    © BEAUTY MAKE-UPS.
+</footer>
+
+</div>
+
+</body>
+</html>
